@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-07
+
 ### Changed
 
 - Updated dependencies: windows 0.101, anyhow 1.0.105, auto-launch 0.6.1, clap 4.6.10, and node-core's async-tungstenite 0.35 and ed25519-dalek 3.
@@ -28,5 +30,6 @@ First public release.
   and disk image.
 - Signed self-updates for the installer, AppImage, CLI and macOS builds, with artifacts on GitHub Releases.
 
-[Unreleased]: https://github.com/RunHarvester/node-desktop/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/RunHarvester/node-desktop/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/RunHarvester/node-desktop/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/RunHarvester/node-desktop/releases/tag/v0.1.1

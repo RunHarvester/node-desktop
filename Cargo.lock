@@ -3143,7 +3143,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.61.2",
+ "windows-core 0.57.0",
 ]
 
 [[package]]
@@ -5316,7 +5316,7 @@ dependencies = [
 
 [[package]]
 name = "rh-node"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -5328,7 +5328,7 @@ dependencies = [
 
 [[package]]
 name = "rh-node-app"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "auto-launch",
@@ -5351,8 +5351,8 @@ dependencies = [
 
 [[package]]
 name = "rh-node-core"
-version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
+version = "0.1.2"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.2#3e0d95ef85f574ccf7610f67e1df5ab348a318a0"
 dependencies = [
  "async-tungstenite",
  "base64 0.23.1",
@@ -5381,8 +5381,8 @@ dependencies = [
 
 [[package]]
 name = "rh-node-update"
-version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
+version = "0.1.2"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.2#3e0d95ef85f574ccf7610f67e1df5ab348a318a0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -5404,8 +5404,8 @@ dependencies = [
 
 [[package]]
 name = "rh-tunnel-protocol"
-version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
+version = "0.1.2"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.2#3e0d95ef85f574ccf7610f67e1df5ab348a318a0"
 dependencies = [
  "async-tungstenite",
  "base64 0.23.1",
@@ -6505,7 +6505,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand 2.5.0",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.6",
  "windows-sys 0.61.2",
@@ -7542,7 +7542,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
