@@ -20,7 +20,7 @@ keychain = ["rh-node-core/keychain", "rh-node-update/keychain"]
 anyhow.workspace = true
 clap.workspace = true
 # Not the workspace entry: `--no-default-features` must be able to drop the keychain (and D-Bus) from this build.
-rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1", default-features = false }
-rh-node-update = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1", default-features = false, features = ["client", "self-update"] }
+rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.2", default-features = false }
+rh-node-update = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.2", default-features = false, features = ["client", "self-update"] }
 tokio.workspace = true
 tracing.workspace = true

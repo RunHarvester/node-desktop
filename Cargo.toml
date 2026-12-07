@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/rh-node-app", "crates/rh-node"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 authors = ["Isentró Kft."]
 license = "GPL-3.0-or-later"
@@ -22,13 +22,13 @@ serde_json = "1"
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tray-icon = "0.26"
-windows = { version = "0.61", features = ["Networking_Connectivity", "Win32_System_Power"] }
+windows = { version = "0.101", features = ["Networking_Connectivity", "Win32_System_Power"] }
 winresource = "0.1"
 # Pinned to a node-core tag; local work against a sibling checkout overrides it with an uncommitted `[patch]` in
 # `.cargo/config.toml`.
-rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1" }
+rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.2" }
 # Without default features: the app turns `self-update` on or off itself (see its `store` feature).
-rh-node-update = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1", default-features = false }
+rh-node-update = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.2", default-features = false }
 
 # Measured: against thin LTO with the default codegen units this is a quarter smaller (rh-node-app 20.6 -> 15.1 MiB,
 # rh-node 8.6 -> 7.1 MiB) and builds in 1.8x the time.
