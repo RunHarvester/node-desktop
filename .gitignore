@@ -1,0 +1,7 @@
+target/
+/dist/
+logs/
+# Local [patch] onto a sibling node-core checkout
+/.cargo/config.toml
+# makensis writes the installer next to installer.nsi
+/packaging/windows/*.exe

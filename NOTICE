@@ -1,0 +1,20 @@
+RunHarvester Node for desktop
+Copyright (C) 2026 Isentró Kft.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See LICENSE.
+
+"RunHarvester", the RunHarvester logo and the app icons are trademarks of Isentró Kft. and are not licensed under the
+GPL. See TRADEMARKS.md and assets/LICENSE-BRAND.
+
+Third-party material in this repository:
+
+- third_party/xattr: a patched copy of the xattr crate, MIT OR Apache-2.0 (third_party/xattr/LICENSE-MIT,
+  third_party/xattr/LICENSE-APACHE).
+- crates/rh-node-app/assets/fonts: Manrope and IBM Plex Mono, SIL Open Font License 1.1 (crates/rh-node-app/assets/fonts/OFL.txt).
+- crates/rh-node-app/assets/flags: flag images rasterised from flag-icons, MIT (crates/rh-node-app/assets/flags/README).
+- crates/rh-node-app/src/icons.rs: stroke icons from Lucide, ISC (crates/rh-node-app/assets/ICONS-LICENSE.txt).
+
+Rust dependencies are used under their own licenses, as recorded in Cargo.lock and in each crate's metadata.

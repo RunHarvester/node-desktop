@@ -1,0 +1,57 @@
+[package]
+name = "rh-node-app"
+description = "RunHarvester Node desktop app (GPUI)."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["self-update"]
+# The app downloads and installs its own updates (NSIS, AppImage and macOS builds).
+self-update = ["rh-node-update/self-update"]
+# The Microsoft Store build: the store updates the app, so the window never starts the updater and says so instead.
+# Build it with `--no-default-features --features store`: rh-node-update then comes without `self-update` too, so its
+# updater can neither download nor install.
+store = []
+
+[dependencies]
+rh-node-update = { workspace = true, features = ["client", "keychain"] }
+anyhow.workspace = true
+auto-launch.workspace = true
+chrono.workspace = true
+gpui.workspace = true
+rh-node-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tray-icon.workspace = true
+unicode-segmentation = "1"
+
+[build-dependencies]
+winresource.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle.workspace = true
+# Acrylic (DWM backdrop), the "transparency effects" switch, and the process's CPU and memory for the debug overlay;
+# no new packages, only features of the shared crate.
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_System_LibraryLoader",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+png = "0.18"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk.workspace = true
+
+[dev-dependencies]
+png = "0.18"

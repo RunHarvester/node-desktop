@@ -1,0 +1,18 @@
+# The NSIS installer of the GitHub release; <SHA256> is the hash of that exact (signed) file.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: Isentro.RunHarvesterNode
+PackageVersion: <VERSION>
+InstallerType: nullsoft
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+UpgradeBehavior: install
+# The uninstall key the installer writes under HKCU.
+ProductCode: RunHarvesterNode
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/RunHarvester/node-desktop/releases/download/v<VERSION>/RunHarvester-Node-<VERSION>-windows-x86_64.exe
+    InstallerSha256: <SHA256>
+ManifestType: installer
+ManifestVersion: 1.9.0

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: Isentro.RunHarvesterNode
+PackageVersion: <VERSION>
+PackageLocale: en-US
+Publisher: Isentró Kft.
+PublisherUrl: https://runharvester.com
+PackageName: RunHarvester Node
+PackageUrl: https://github.com/RunHarvester/node-desktop
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/RunHarvester/node-desktop/blob/main/LICENSE
+ShortDescription: Uses this computer as your own exit for RunHarvester jobs.
+Moniker: runharvester-node
+Tags:
+  - proxy
+  - runharvester
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

@@ -1,0 +1,8 @@
+# Template of the winget manifest (version file). Replace <VERSION> in all three files, <SHA256> in the installer file,
+# then submit the folder to microsoft/winget-pkgs as manifests/i/Isentro/RunHarvesterNode/<VERSION>/.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.9.0.schema.json
+PackageIdentifier: Isentro.RunHarvesterNode
+PackageVersion: <VERSION>
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.9.0

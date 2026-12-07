@@ -1,0 +1,26 @@
+[package]
+name = "rh-node"
+description = "RunHarvester Node command-line and headless runner."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "rh-node"
+path = "src/main.rs"
+
+[features]
+default = ["keychain"]
+# The minimal static build (musl, routers) is `--no-default-features`: secrets only in the 0600 file, no D-Bus.
+keychain = ["rh-node-core/keychain", "rh-node-update/keychain"]
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+# Not the workspace entry: `--no-default-features` must be able to drop the keychain (and D-Bus) from this build.
+rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1", default-features = false }
+rh-node-update = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1", default-features = false, features = ["client", "self-update"] }
+tokio.workspace = true
+tracing.workspace = true
