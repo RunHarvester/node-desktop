@@ -31,7 +31,9 @@ pub fn set_enabled(enabled: bool) -> anyhow::Result<()> {
     use windows::{ApplicationModel::StartupTask, ApplicationModel::StartupTaskState, core::h};
 
     // TaskId of the uap5:StartupTask in packaging/windows/msix/AppxManifest.xml.
-    let task = StartupTask::GetAsync(h!("RunHarvesterNodeStartup"))?.get().context("startup task not found")?;
+    let task = StartupTask::GetAsync(h!("RunHarvesterNodeStartup"))?
+        .get()
+        .context("startup task not found")?;
 
     if !enabled {
         task.Disable()?;
