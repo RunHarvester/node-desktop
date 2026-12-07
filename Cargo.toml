@@ -22,7 +22,7 @@ serde_json = "1"
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tray-icon = "0.26"
-windows = { version = "0.61", features = ["Networking_Connectivity", "Win32_System_Power"] }
+windows = { version = "0.101", features = ["Networking_Connectivity", "Win32_System_Power"] }
 winresource = "0.1"
 # Pinned to a node-core tag; local work against a sibling checkout overrides it with an uncommitted `[patch]` in
 # `.cargo/config.toml`.
