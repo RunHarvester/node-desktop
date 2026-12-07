@@ -37,9 +37,10 @@ sed "s/@VERSION@/$VERSION/g" "$ROOT/packaging/macos/Info.plist" > "$APP/Contents
 for size in 16 32 128 256 512; do
     sips -z "$size" "$size" "$ICON" --out "$ICONSET/icon_${size}x${size}.png" > /dev/null
 done
+# Retina sizes are drawn from the source too: there is no 64 px plain size to copy icon_32x32@2x from.
 for size in 16 32 128 256; do
     double=$((size * 2))
-    cp "$ICONSET/icon_${double}x${double}.png" "$ICONSET/icon_${size}x${size}@2x.png"
+    sips -z "$double" "$double" "$ICON" --out "$ICONSET/icon_${size}x${size}@2x.png" > /dev/null
 done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/runharvester-node.icns"
 rm -rf "$ICONSET"
