@@ -38,6 +38,9 @@ raw-window-handle.workspace = true
 # Acrylic (DWM backdrop), the "transparency effects" switch, and the process's CPU and memory for the debug overlay;
 # no new packages, only features of the shared crate.
 windows = { workspace = true, features = [
+    # StartupTask: launch at login of the Microsoft Store package.
+    "ApplicationModel",
+    "Foundation",
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
     "Win32_System_LibraryLoader",
