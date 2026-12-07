@@ -252,7 +252,6 @@ version and tries again later. Serve the manifest with a short cache lifetime (f
 
 ## Known issues
 
-
 - **One base URL per manifest release.** `make-manifest.py` builds every artifact URL from one `--base-url`. An ESP32
   image listed under the same version as the desktop files must be reachable under that URL too: attach it to the
   node-desktop release as well (`gh release upload vX.Y.Z rh-esp32s3-X.Y.Z.bin -R RunHarvester/node-desktop`) before
