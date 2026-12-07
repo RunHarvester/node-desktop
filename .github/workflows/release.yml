@@ -296,8 +296,25 @@ jobs:
           subject-path: dist/*
       - name: Release notes
         run: |
+          # Every release carries its changelog section; a tag without one is a mistake, not a release.
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {found=1; next} found && /^## \[/ {exit} found {print}' CHANGELOG.md > changes.md
+          if ! grep -q '[^[:space:]]' changes.md; then
+            echo "::error::CHANGELOG.md has no section '## [$VERSION] - <date>' with content; add it before tagging."
+            exit 1
+          fi
           {
-            awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {found=1; next} found && /^## \[/ {exit} found {print}' CHANGELOG.md
+            cat changes.md
+            echo
+            echo "## Downloads"
+            echo
+            echo "| System | File |"
+            echo "| --- | --- |"
+            echo "| Windows 10/11 (x64) | \`RunHarvester-Node-$VERSION-windows-x86_64.exe\`, or \`winget install Isentro.RunHarvesterNode\` |"
+            echo "| macOS (Apple silicon and Intel) | \`RunHarvester-Node-$VERSION-macos-universal.dmg\` (unsigned: Control-click > Open the first time) |"
+            echo "| Linux desktop (x86_64) | the \`.AppImage\` |"
+            echo "| Linux servers and routers | \`rh-node-$VERSION-linux-x86_64.tar.gz\` (the \`rh-node\` CLI) |"
+            echo
+            echo "Installed apps update themselves; the Microsoft Store version updates through the Store."
             echo
             echo "Check downloads against \`SHA256SUMS.txt\`; build provenance: \`gh attestation verify <file> --repo $GH_REPO\`."
             if [ "$SIGNED" != "true" ]; then
@@ -315,4 +332,4 @@ jobs:
       - name: Create the draft release
         run: |
           gh release create "$TAG" --draft --verify-tag \
-            --title "RunHarvester Node $VERSION" --notes-file notes.md dist/*
+            --title "RunHarvester Node $VERSION" --notes-file notes.md --generate-notes dist/*
