@@ -32,7 +32,7 @@ pub fn set_enabled(enabled: bool) -> anyhow::Result<()> {
 
     // TaskId of the uap5:StartupTask in packaging/windows/msix/AppxManifest.xml.
     let task = StartupTask::GetAsync(h!("RunHarvesterNodeStartup"))?
-        .get()
+        .join()
         .context("startup task not found")?;
 
     if !enabled {
@@ -40,7 +40,7 @@ pub fn set_enabled(enabled: bool) -> anyhow::Result<()> {
         return Ok(());
     }
 
-    match task.RequestEnableAsync()?.get()? {
+    match task.RequestEnableAsync()?.join()? {
         StartupTaskState::Enabled | StartupTaskState::EnabledByPolicy => Ok(()),
         StartupTaskState::DisabledByUser => {
             anyhow::bail!("launch at login was turned off in Task Manager > Startup apps; turn it on there")
