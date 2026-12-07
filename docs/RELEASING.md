@@ -252,14 +252,11 @@ version and tries again later. Serve the manifest with a short cache lifetime (f
 
 ## Known issues
 
-- **Autostart of the Store build.** The app registers "launch at login" under
-  `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. A packaged (MSIX) app most likely cannot start that way; it needs
-  a `windows.startupTask` extension in `AppxManifest.xml` and the matching `StartupTask` API in the app. Until then,
-  test autostart of the Store build before each submission and say in the listing if it does not work.
+
 - **One base URL per manifest release.** `make-manifest.py` builds every artifact URL from one `--base-url`. An ESP32
   image listed under the same version as the desktop files must be reachable under that URL too: attach it to the
   node-desktop release as well (`gh release upload vX.Y.Z rh-esp32s3-X.Y.Z.bin -R RunHarvester/node-desktop`) before
   running `make-manifest.py` with `--artifact esp32s3-tdisplay=...`.
 - **macOS** builds are unsigned, not notarized and not yet tested on a real Mac.
-- **Android** release builds are signed with the debug key by the Gradle build; the workflow strips that signature, and
-  the upload key signs locally. A local `flutter build appbundle` is not uploadable as is.
+- **Android** release builds are unsigned unless `android/key.properties` points at the upload key; the workflow
+  checks that the bundle it attaches is unsigned, and the upload key signs it locally.
