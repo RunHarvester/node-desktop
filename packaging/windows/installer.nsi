@@ -47,6 +47,11 @@ VIAddVersionKey "CompanyName" "${PUBLISHER}"
 VIAddVersionKey "FileDescription" "${APP_NAME} installer"
 VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 ${PUBLISHER}. GPL-3.0-or-later."
 
+; Shown before anything is installed: what the app sends where (SignPath Foundation conditions, docs/CODE_SIGNING_POLICY.md).
+PageEx license
+  LicenseText "Privacy notice: what RunHarvester Node sends and where." "Next >"
+  LicenseData "privacy.txt"
+PageExEnd
 Page directory
 Page instfiles
 UninstPage uninstConfirm

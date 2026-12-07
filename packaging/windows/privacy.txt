@@ -1,0 +1,17 @@
+RunHarvester Node - privacy notice
+
+RunHarvester Node carries web traffic for your own RunHarvester account. It connects only to RunHarvester services
+(the API, the gateway and the update manifest) and, while sharing is on, to the websites that your jobs open through
+it.
+
+- At sign-in it sends RunHarvester its version, platform, a device name and a public key.
+- It never records or reports which websites it carried.
+- Each time sharing starts it asks https://www.cloudflare.com/cdn-cgi/trace for the public IP address and country
+  that websites see, and shows them to you.
+- It sends no other information anywhere unless you ask it to.
+
+Sharing is off until you turn it on, and you can turn it off or sign out at any time. Launch at login is off unless
+you turn it on. Uninstall from Settings > Apps.
+
+Full policy: https://runharvester.com/privacy
+Code signing policy: https://github.com/RunHarvester/node-desktop/blob/main/docs/CODE_SIGNING_POLICY.md
