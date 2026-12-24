@@ -8,7 +8,7 @@ use rh_node_update::{
 };
 use tokio::{
     runtime::Handle,
-    sync::{mpsc, watch},
+    sync::{Notify, mpsc, watch},
 };
 
 /// The Microsoft Store build (the `store` feature): the store updates the app, which must not replace itself, so the
@@ -102,12 +102,17 @@ pub fn start_updater(runtime: &Handle, node: Arc<Node>) -> UpdateChannels {
     });
 
     let command_updater = Arc::clone(&updater);
+    let check_requested = Arc::new(Notify::new());
+    let retry = Arc::clone(&check_requested);
 
     runtime.spawn(async move {
         while let Some(command) = command_rx.recv().await {
             match command {
                 UpdateCommand::RestartNow => command_updater.restart_now(),
-                UpdateCommand::CheckNow => command_updater.check_now(),
+                UpdateCommand::CheckNow => {
+                    command_updater.check_now();
+                    check_requested.notify_waiters();
+                }
             }
         }
     });
@@ -122,10 +127,10 @@ pub fn start_updater(runtime: &Handle, node: Arc<Node>) -> UpdateChannels {
 
             match updater.install(&ready) {
                 Ok(()) => break ready,
-                // Keep the updater alive: the banner promises a retry, and "Check now" needs a running loop.
+                // Keep the updater alive: the banner promises a retry, after the pause or on "Check now".
                 Err(error) => {
                     tracing::warn!(%error, "update install failed; staying on the current version");
-                    tokio::time::sleep(INSTALL_RETRY_DELAY).await;
+                    let _ = tokio::time::timeout(INSTALL_RETRY_DELAY, retry.notified()).await;
                 }
             }
         };
