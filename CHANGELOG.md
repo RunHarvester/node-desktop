@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-24
+
+### Fixed
+
+- "Check now" tries again at once after an update failed to install; it did nothing for an hour.
+
+### Security
+
+- node-core 0.1.3: stricter address policy (only `2000::/3` is public IPv6; the node refuses its own addresses and its
+  own IPv6 network), and stalled or half-closed streams no longer hold a slot. See its
+  [changelog](https://github.com/RunHarvester/node-core/blob/v0.1.3/CHANGELOG.md).
+
 ## [0.1.2] - 2026-12-07
 
 ### Changed
@@ -30,6 +42,7 @@ First public release.
   and disk image.
 - Signed self-updates for the installer, AppImage, CLI and macOS builds, with artifacts on GitHub Releases.
 
-[Unreleased]: https://github.com/RunHarvester/node-desktop/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/RunHarvester/node-desktop/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/RunHarvester/node-desktop/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/RunHarvester/node-desktop/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/RunHarvester/node-desktop/releases/tag/v0.1.1
